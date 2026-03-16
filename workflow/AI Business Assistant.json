@@ -1,0 +1,341 @@
+{
+  "name": "AI Business Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "YOUR_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n \"model\": \"llama-3.3-70b-versatile\",\n \"messages\": [\n  {\n   \"role\": \"system\",\n   \"content\": \"Eres un asistente que detecta la intención del cliente. Solo responde una palabra: reserva, pregunta o soporte.\"\n  },\n  {\n   \"role\": \"user\",\n   \"content\": \"{{$json.body.message}}\"\n  }\n ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e09fe788-edf7-40d3-aa41-be7fafce16e8",
+      "name": "AI Analisis"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.choices[0].message.content }}",
+                    "rightValue": "Reserva",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "00a5bfda-69b1-48fe-af9d-0c92ee55024a"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2e758887-e613-4d76-b273-92f1b1592f73",
+                    "leftValue": "={{ $json.choices[0].message.content }}",
+                    "rightValue": "Pregunta",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ac70dc8d-9a83-4651-9349-91dc968e5e01",
+                    "leftValue": "={{ $json.choices[0].message.content }}",
+                    "rightValue": "Soporte",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        0
+      ],
+      "id": "555f03b5-e6f2-4bf1-82bb-f06bc2db8d99",
+      "name": "Selection of Category"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1xvbr2rVvRpCPuEBi-arwmmycV6RKjSmwv9WYmf25Okc",
+          "mode": "list",
+          "cachedResultName": "Practica 4",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xvbr2rVvRpCPuEBi-arwmmycV6RKjSmwv9WYmf25Okc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1309707020,
+          "mode": "list",
+          "cachedResultName": "Project1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xvbr2rVvRpCPuEBi-arwmmycV6RKjSmwv9WYmf25Okc/edit#gid=1309707020"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ $('Message from Client').item.json.body.name }}",
+            "Mensaje": "={{ $('Message from Client').item.json.body.message }}",
+            "Intencion": "={{ $json.choices[0].message.content }}",
+            "Fecha": "={{ $now }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mensaje",
+              "displayName": "Mensaje",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intencion",
+              "displayName": "Intencion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        0
+      ],
+      "id": "f48b00ad-b972-426a-90ac-f33213a94458",
+      "name": "Save Information",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OxnsVohqh9QRZekG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ce2c1fdc-fe6a-4b8a-ac12-4c094b373b2e",
+              "name": "respuesta",
+              "value": "={{$node[\"AI Analisis\"].json.choices[0].message.content === \"Reserva\" \n? \"Perfect! We have successfully received your reservation request. Our team will review the details and contact you shortly to confirm the appointment.\" \n: $node[\"AI Analisis\"].json.choices[0].message.content === \"Pregunta\" \n? \"Thank you for reaching out with your question. We appreciate your interest and our team will review your message and provide you with the information you need as soon as possible.\" \n: \"We have received your support request. Our support team will carefully review the issue you reported and get back to you shortly to assist you.\"}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        0
+      ],
+      "id": "aeb08dc9-7290-4743-86fd-85f72c1cea0f",
+      "name": "Condition of Response"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "0d3fe1d0-cdad-4688-9b8e-0ec48815af49",
+      "name": "Respond to Client"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bot-negocio",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "61c7f371-08f9-4de5-bcc8-caddb352e719",
+      "name": "Message from Client",
+      "webhookId": "45e9186f-0ac3-4ccb-a570-e5ce8690f8cc"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Analisis": {
+      "main": [
+        [
+          {
+            "node": "Selection of Category",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Selection of Category": {
+      "main": [
+        [
+          {
+            "node": "Save Information",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Information",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Information": {
+      "main": [
+        [
+          {
+            "node": "Condition of Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Condition of Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message from Client": {
+      "main": [
+        [
+          {
+            "node": "AI Analisis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "13123cec-8277-4256-b2d8-ff3053b4d912",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d1c6dd9e772e2acc0c2f5e585548576a83bb4216255329b02a3bb17e0bca0159"
+  },
+  "id": "6FA2GbIM4wWOsdUr",
+  "tags": []
+}

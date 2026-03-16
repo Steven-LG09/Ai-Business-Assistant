@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Business Assistant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 10px;
+            background: #eef5ff;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>AI Business Assistant</h2>
+
+        <input type="text" id="name" placeholder="Tu nombre">
+
+        <textarea id="message" rows="4" placeholder="Escribe tu mensaje"></textarea>
+
+        <button onclick="sendMessage()">Enviar</button>
+
+        <div class="response" id="responseBox"></div>
+
+    </div>
+
+    <script>
+
+        async function sendMessage() {
+
+            const name = document.getElementById("name").value;
+            const message = document.getElementById("message").value;
+
+            const response = await fetch("http://localhost:5678/webhook-test/bot-negocio", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name: name,
+                    message: message
+                })
+            });
+
+            const data = await response.json();
+
+            const box = document.getElementById("responseBox");
+            box.style.display = "block";
+            box.innerText = data.respuesta;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
