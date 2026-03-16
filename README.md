@@ -69,9 +69,9 @@ The system expects a JSON request like this:
 
 ## Interface Images
 
-![Alt text](Interface_Images/image1.png)
+![Alt text](interface_Images/image1.png)
 
-![Alt text](Interface_Images/image2.png)
+![Alt text](interface_Images/image2.png)
 
-![Alt text](Interface_Images/image3.png)
+![Alt text](interface_Images/image3.png)
 
